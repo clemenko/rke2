@@ -44,7 +44,7 @@ function usage () {
 function centos_packages () {
 # adding centos packages.
 echo -e -n " - adding os packages"
-pdsh -l root -w $host_list 'dnf install kernel-modules-extra-$(uname -r) -y; modprobe ip_tables; echo -e "[keyfile]\nunmanaged-devices=interface-name:cali*;interface-name:flannel*" > /etc/NetworkManager/conf.d/rke2-canal.conf; yum install -y nfs-utils cryptsetup iscsi-initiator-utils iptables-services iptables-utils device-mapper-multipath; systemctl enable --now iscsid; yum update openssh -y; echo "ACTION==\"add|change\", KERNEL==\"sd[a-z]\", ATTR{queue/rotational}=\"0\", ATTR{queue/scheduler}=\"deadline\"" > /etc/udev/rules.d/99-mount.rules; udevadm control --reload' > /dev/null 2>&1
+pdsh -l root -w $host_list 'echo -e "[vault-10.2-baseos]\nname=Rocky Linux 10.2 - BaseOS (Vault)\nbaseurl=https://dl.rockylinux.org/vault/rocky/10.2/BaseOS/\$basearch/os/\ngpgcheck=1\ngpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-Rocky-10\nenabled=1" > /etc/yum.repos.d/rocky-vault-10.2.repo; dnf install kernel-modules-extra-$(uname -r) -y; modprobe ip_tables; echo -e "[keyfile]\nunmanaged-devices=interface-name:cali*;interface-name:flannel*" > /etc/NetworkManager/conf.d/rke2-canal.conf; yum install -y nfs-utils cryptsetup iscsi-initiator-utils iptables-services iptables-utils device-mapper-multipath; systemctl enable --now iscsid; yum update openssh -y; echo "ACTION==\"add|change\", KERNEL==\"sd[a-z]\", ATTR{queue/rotational}=\"0\", ATTR{queue/scheduler}=\"deadline\"" > /etc/udev/rules.d/99-mount.rules; udevadm control --reload' > /dev/null 2>&1
 info_ok
 }
 
